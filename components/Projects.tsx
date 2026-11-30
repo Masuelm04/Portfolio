@@ -14,11 +14,11 @@ export default function Projects() {
       id="projects"
       className="
         bg-slate-50
-        px-4 py-20
+        px-4 pt-6 pb-20
         text-slate-900
         transition-colors duration-300
 
-        sm:px-6 sm:py-24
+        sm:px-6 sm:pt-8 sm:pb-24
         lg:px-8
 
         dark:bg-[#0b1220]
@@ -136,7 +136,7 @@ function ProjectCard({
       >
         <Image
           src={image}
-          alt={`${title} project preview`}
+          alt=""
           fill
           sizes="
             (max-width: 768px) 100vw,
@@ -223,7 +223,8 @@ function ProjectCard({
 
       <div className="mt-auto pt-8">
         <a
-          href={githubUrl || "#"}
+          href={githubUrl}
+          aria-label={`${githubLabel} · ${title}`}
           target={githubUrl ? "_blank" : undefined}
           rel={githubUrl ? "noreferrer" : undefined}
           className="

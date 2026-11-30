@@ -1,5 +1,8 @@
 {
   "navbar": {
+    "skip": "Saltar al contenido",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
     "home": "Inicio",
     "about": "Sobre mí",
     "skills": "Habilidades",
@@ -9,9 +12,9 @@
   },
   "hero": {
     "eyebrow": "QA ENGINEER | QA AUTOMATION",
-    "titleStart": "Construyendo software confiable mediante",
-    "titleHighlight": "testing y automatización.",
-    "description": "Ingeniero QA especializado en QA Automation, construyendo soluciones de testing robustas, confiables y mantenibles.",
+    "titleStart": "Automatizo pruebas",
+    "titleHighlight": "web y de API.",
+    "description": "Con Playwright pruebo flujos de recursos humanos y compras en línea. Con Pytest verifico las respuestas de APIs REST. Puedes explorar los casos de prueba y su implementación en GitHub.",
     "projectsButton": "Ver mis proyectos",
     "cvButton": "Descargar CV",
     "projectsStat": "Proyectos de QA Automation",

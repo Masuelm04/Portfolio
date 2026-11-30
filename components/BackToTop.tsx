@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "./LanguageProvider";
 import { ArrowUp } from "lucide-react";
 
 export default function BackToTop() {
+  const { language } = useLanguage();
+  const label = language === "es" ? "Volver al inicio" : "Back to top";
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -21,7 +24,7 @@ export default function BackToTop() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: "auto",
     });
   };
 
@@ -31,8 +34,8 @@ export default function BackToTop() {
     <button
       type="button"
       onClick={scrollToTop}
-      aria-label="Back to top"
-      title="Back to top"
+      aria-label={label}
+      title={label}
       className="
         fixed
         bottom-6

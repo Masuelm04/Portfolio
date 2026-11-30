@@ -1,5 +1,6 @@
 "use client";
 
+import { projects } from "@/data/projects";
 import Image from "next/image";
 import { Mail } from "lucide-react";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
@@ -15,22 +16,19 @@ export default function Hero() {
     <section
       id="home"
       className="
-        min-h-screen
-        min-h-[100svh]
         bg-gradient-to-br
         from-white
         via-slate-50
         to-blue-50/60
 
         px-4
-        pb-20
+        pb-4
         pt-32
 
         text-slate-900
         transition-colors duration-300
 
         sm:px-6
-        sm:pb-24
         sm:pt-36
 
         lg:px-8
@@ -215,7 +213,7 @@ export default function Hero() {
               src="/images/profile.jpeg"
               alt="Masuel Matos - QA Engineer"
               fill
-              priority
+              preload
               sizes="(max-width: 768px) 320px, 384px"
               className="rounded-full object-cover p-2"
             />
@@ -240,7 +238,7 @@ export default function Hero() {
         "
       >
         <Stat
-          value="3+"
+          value={String(projects.length)}
           label={t.projectsStat}
         />
 

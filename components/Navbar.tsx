@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -14,10 +15,15 @@ export default function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const menuButton = useRef<HTMLButtonElement>(null);
   const links = [
     {
       label: t.home,
       href: "#home",
+    },
+    {
+      label: t.projects,
+      href: "#projects",
     },
     {
       label: t.about,
@@ -26,10 +32,6 @@ export default function Navbar() {
     {
       label: t.skills,
       href: "#skills",
-    },
-    {
-      label: t.projects,
-      href: "#projects",
     },
     {
       label: t.certifications,
@@ -47,6 +49,12 @@ export default function Navbar() {
 
   return (
     <header
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && menuOpen) {
+          closeMenu();
+          menuButton.current?.focus();
+        }
+      }}
       className="
         fixed left-0 top-0 z-50 w-full
         border-b border-slate-200/80
@@ -60,6 +68,9 @@ export default function Navbar() {
         dark:text-white
       "
     >
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:rounded focus:bg-white focus:p-3 focus:text-slate-950">
+        {t.skip}
+      </a>
       <nav
         className="
           mx-auto
@@ -90,10 +101,13 @@ export default function Navbar() {
             dark:text-white
           "
           onClick={closeMenu}
-          aria-label="Go to home"
+          aria-label={`Masuel Matos · ${t.home}`}
         >
 
-          <img
+          <Image
+            width={32}
+            height={32}
+            unoptimized
             src="/favicon.ico"
             alt=""
             className="w-8 h-8"
@@ -138,6 +152,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             type="button"
+            ref={menuButton}
             onClick={() => setMenuOpen(!menuOpen)}
             className="
               cursor-pointer
@@ -159,8 +174,8 @@ export default function Navbar() {
             "
             aria-label={
               menuOpen
-                ? "Close navigation menu"
-                : "Open navigation menu"
+                ? t.closeMenu
+                : t.openMenu
             }
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -220,175 +235,3 @@ export default function Navbar() {
     </header>
   );
 }
-
-// export default function Navbar() {
-//   const { language } = useLanguage();
-//   const t = translations[language].navbar;
-
-//   const [menuOpen, setMenuOpen] = useState(false);
-
-//   const links = [
-//     {
-//       label: t.home,
-//       href: "#home",
-//     },
-//     {
-//       label: t.about,
-//       href: "#about",
-//     },
-//     {
-//       label: t.skills,
-//       href: "#skills",
-//     },
-//     {
-//       label: t.projects,
-//       href: "#projects",
-//     },
-//     {
-//       label: t.certifications,
-//       href: "#certifications",
-//     },
-//     {
-//       label: t.contact,
-//       href: "#contact",
-//     },
-//   ];
-
-//   const closeMenu = () => {
-//     setMenuOpen(false);
-//   };
-
-//   return (
-//     <header
-//       className="
-//         fixed left-0 top-0 z-50 w-full
-//         border-b border-slate-200/80
-//         bg-white/95
-//         text-slate-900
-//         backdrop-blur-xl
-//         transition-colors duration-300
-
-//         dark:border-slate-800
-//         dark:bg-[#020817]/95
-//         dark:text-white
-//       "
-//     >
-//       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-//         <a
-//           href="#home"
-//           className="text-lg font-bold text-slate-950 dark:text-white"
-//           onClick={closeMenu}
-//         >
-//           Masuel Matos
-//         </a>
-
-//         {/* Desktop navigation */}
-//         <div className="hidden items-center gap-7 lg:flex">
-//           {links.map((link) => (
-//             <a
-//               key={link.href}
-//               href={link.href}
-//               className="
-//                 text-sm font-medium
-//                 text-slate-700
-//                 transition-colors
-//                 hover:text-blue-600
-
-//                 dark:text-slate-200
-//                 dark:hover:text-blue-400
-//               "
-//             >
-//               {link.label}
-//             </a>
-//           ))}
-//         </div>
-
-//         {/* Desktop controls */}
-//         <div className="hidden items-center gap-3 lg:flex">
-//           <LanguageSwitcher />
-//           <ThemeToggle />
-//         </div>
-
-//         {/* Mobile button */}
-//         <button
-//           type="button"
-//           onClick={() => setMenuOpen(!menuOpen)}
-//           className="
-//             flex h-10 w-10 items-center justify-center
-//             rounded-lg
-//             border border-slate-300
-//             text-slate-700
-//             transition
-
-//             hover:bg-slate-100
-
-//             dark:border-slate-700
-//             dark:text-slate-200
-//             dark:hover:bg-slate-900
-
-//             lg:hidden
-//           "
-//           aria-label={
-//             menuOpen
-//               ? "Close navigation menu"
-//               : "Open navigation menu"
-//           }
-//           aria-expanded={menuOpen}
-//         >
-//           {menuOpen ? (
-//             <X size={20} />
-//           ) : (
-//             <Menu size={20} />
-//           )}
-//         </button>
-//       </nav>
-
-//       {/* Mobile navigation */}
-//       {menuOpen && (
-//         <div
-//           className="
-//             border-t border-slate-200
-//             bg-white
-//             px-6 py-5
-
-//             dark:border-slate-800
-//             dark:bg-[#020817]
-
-//             lg:hidden
-//           "
-//         >
-//           <div className="flex flex-col gap-1">
-//             {links.map((link) => (
-//               <a
-//                 key={link.href}
-//                 href={link.href}
-//                 onClick={closeMenu}
-//                 className="
-//                   rounded-lg
-//                   px-4 py-3
-//                   font-medium
-//                   text-slate-700
-//                   transition
-
-//                   hover:bg-blue-50
-//                   hover:text-blue-600
-
-//                   dark:text-slate-200
-//                   dark:hover:bg-slate-900
-//                   dark:hover:text-blue-400
-//                 "
-//               >
-//                 {link.label}
-//               </a>
-//             ))}
-//           </div>
-
-//           <div className="mt-5 flex items-center gap-3 border-t border-slate-200 pt-5 dark:border-slate-800">
-//             <LanguageSwitcher />
-//             <ThemeToggle />
-//           </div>
-//         </div>
-//       )}
-//     </header>
-//   );
-// }

@@ -77,7 +77,7 @@ export default function RootLayout({
         <LanguageProvider>
           <Navbar />
 
-          <main>
+          <main id="main-content" tabIndex={-1}>
             {children}
           </main>
         </LanguageProvider>

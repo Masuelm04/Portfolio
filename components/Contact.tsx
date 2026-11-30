@@ -140,7 +140,6 @@ export default function Contact() {
           "Siempre estoy abierto a nuevas oportunidades, colaboraciones y conversaciones sobre testing de software, automatización e ingeniería de la calidad.",
 
         emailLabel: "Correo",
-        email: "GMAIL",
 
         linkedinLabel: "LinkedIn",
         linkedin: "linkedin.com/in/masuelmatos",
@@ -190,7 +189,6 @@ export default function Contact() {
           "I am always open to new opportunities, collaborations, and conversations about software testing, automation, and quality engineering.",
 
         emailLabel: "Email",
-        email: "GMAIL",
 
         linkedinLabel: "LinkedIn",
         linkedin: "linkedin.com/in/masuelmatos",
@@ -409,8 +407,8 @@ export default function Contact() {
                 />
               }
               label={content.emailLabel}
-              value={content.email}
-              href={`mailto:${content.email}`}
+              value="masuelm04@gmail.com"
+              href="mailto:masuelm04@gmail.com"
             />
 
             <ContactCard
@@ -504,6 +502,7 @@ export default function Contact() {
                   <input
                     id="contact-name"
                     name="name"
+                  maxLength={100}
                     type="text"
                     required
                     autoComplete="name"
@@ -615,6 +614,7 @@ export default function Contact() {
                 <input
                   id="contact-subject"
                   name="subject"
+                  maxLength={150}
                   type="text"
                   required
                   placeholder={
@@ -668,6 +668,7 @@ export default function Contact() {
                 <textarea
                   id="contact-message"
                   name="message"
+                  maxLength={5000}
                   required
                   rows={7}
                   placeholder={

@@ -3,6 +3,7 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useSyncExternalStore,
   ReactNode,
 } from "react";
@@ -56,14 +57,15 @@ export function LanguageProvider({
     getServerSnapshot
   );
 
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   const setLanguage = (newLanguage: Language) => {
     localStorage.setItem(
       LANGUAGE_KEY,
       newLanguage
     );
-
-    document.documentElement.lang =
-      newLanguage;
 
     window.dispatchEvent(
       new Event(LANGUAGE_EVENT)
