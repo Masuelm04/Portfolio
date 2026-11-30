@@ -1,4 +1,5 @@
 export type ProjectId =
+  | "orangeHrm"
   | "automationExercise"
   | "sauceDemo"
   | "apiFramework";
@@ -13,6 +14,19 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "orangeHrm",
+    technologies: [
+      "TypeScript",
+      "Playwright",
+      "POM",
+      "Docker",
+      "GitHub Actions",
+    ],
+    githubUrl: "https://github.com/Masuelm04/orangehrm-playwright-typescript-ui",
+    image: "/images/projects/orangehrm.png",
+    featured: true,
+  },
   {
     id: "automationExercise",
     technologies: [

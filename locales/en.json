@@ -132,6 +132,18 @@
     "githubButton": "View on GitHub",
     "highlightsTitle": "Highlights",
     "items": {
+        "orangeHrm": {
+        "title": "OrangeHRM — End-to-End UI Test Automation",
+        "description": "A Playwright and TypeScript framework covering 13 end-to-end scenarios across five HR modules. GitHub Actions runs 10 of these tests in Chromium against a fresh OrangeHRM installation in Docker.",
+        "highlights": [
+            "Page Object Model",
+            "Reusable Playwright Fixtures",
+            "Employee and Admin Workflows",
+            "Docker Test Environment",
+            "GitHub Actions CI",
+            "HTML Reports and Failure Traces"
+          ]
+        },
         "automationExercise": {
         "title": "Automation Exercise — E2E Web & API Automation Framework",
         "description": "Professional UI and API test automation framework developed using Python, Pytest, and Playwright for the Automation Exercise e-commerce application.",
@@ -142,7 +154,7 @@
             "Cross-Browser Execution",
             "HTML Reporting",
             "CI/CD"
-        ]
+          ]
         },
         "sauceDemo": {
         "title": "Sauce Demo — Scalable Web Automation Framework",
@@ -154,7 +166,7 @@
             "Pytest Marks",
             "Auto Waiting",
             "Execution Evidence"
-        ]
+          ]
         },
         "apiFramework": {
         "title": "FakeREST API — Layered API Automation Framework",

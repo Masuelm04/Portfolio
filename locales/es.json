@@ -132,6 +132,18 @@
     "githubButton": "Ver en GitHub",
     "highlightsTitle": "Características",
     "items": {
+        "orangeHrm": {
+        "title": "OrangeHRM — Automatización de pruebas E2E de interfaz",
+        "description": "Framework de pruebas de interfaz con Playwright y TypeScript que cubre 13 escenarios en cinco módulos de recursos humanos. GitHub Actions ejecuta 10 de estas pruebas en Chromium sobre una instalación nueva de OrangeHRM en Docker.",
+        "highlights": [
+          "Page Object Model",
+          "Fixtures reutilizables de Playwright",
+          "Flujos de empleado y administrador",
+          "Entorno de pruebas con Docker",
+          "Integración continua con GitHub Actions",
+          "Reportes HTML y trazas de fallos"
+          ]
+        },
         "automationExercise": {
         "title": "Automation Exercise — Framework de Automatización de Pruebas E2E para Web y APIs",
         "description": "Framework profesional de automatización de pruebas UI y API desarrollado con Python, Pytest y Playwright para la aplicación de comercio electrónico Automation Exercise.",
@@ -142,7 +154,7 @@
             "Ejecución Cross-Browser",
             "Reportes HTML",
             "CI/CD"
-        ]
+          ]
         },
         "sauceDemo": {
         "title": "Sauce Demo — Framework de Automatización Web Escalable",
@@ -154,7 +166,7 @@
             "Pytest Marks",
             "Auto Waiting",
             "Evidencias de Ejecución"
-        ]
+          ]
         },
         "apiFramework": {
         "title": "FakeREST API — Framework de Automatización de APIs con Arquitectura por Capas",
