@@ -20,7 +20,7 @@ export interface Certification {
   status: "completed" | "inProgress";
 }
 
-export const certifications: Certification[] = [
+const entries: Certification[] = [
   {
     id: "awsAiPractitioner",
     provider: "Amazon Web Services",
@@ -108,3 +108,7 @@ export const certifications: Certification[] = [
     status: "completed",
   }
 ];
+
+export const certifications = entries.sort((a, b) =>
+  (b.date ?? "").localeCompare(a.date ?? "")
+);

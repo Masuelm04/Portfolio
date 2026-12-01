@@ -7,18 +7,19 @@ import {
   BarChart3,
   BookOpen,
   BriefcaseBusiness,
-  CalendarDays,
-  CheckCircle2,
+  BadgeCheck,
   Clock3,
   ExternalLink,
   GraduationCap,
   Zap,
 } from "lucide-react";
 
-import { certifications } from "@/data/certifications";
+import { certifications, type Certification } from "@/data/certifications";
 
 import { useLanguage } from "./LanguageProvider";
 import { translations } from "./translations";
+
+import styles from "./Certifications.module.css";
 
 export default function Certifications() {
   const { language } = useLanguage();
@@ -176,36 +177,10 @@ export default function Certifications() {
           lg:px-8
         "
       >
-        <div className="grid gap-6 lg:grid-cols-2">
-          {certifications.map((certification) => {
-            const content =
-              t.items[certification.id];
-
-            return (
-              <CertificationCard
-                key={certification.id}
-                title={content.title}
-                description={content.description}
-                provider={certification.provider}
-                date={certification.date}
-                language={language}
-                status={certification.status}
-                certificateUrl={
-                  certification.certificateUrl
-                }
-                image={certification.image}
-                completedLabel={t.completed}
-                inProgressLabel={t.inProgress}
-                viewCertificateLabel={
-                  t.viewCertificate
-                }
-                viewProgressLabel={
-                  t.viewProgress
-                }
-                viewDetailsLabel={t.viewDetails}
-              />
-            );
-          })}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {certifications.map((credential, index) => (
+            <CertificationCard key={credential.id} credential={credential} featured={index === 0} />
+          ))}
         </div>
 
         {/* Closing quote */}
@@ -343,318 +318,42 @@ function GrowthItem({
   );
 }
 
-function CertificationCard({
-  title,
-  description,
-  language,
-  provider,
-  date,
-  status,
-  certificateUrl,
-  detailsUrl,
-  image,
-  completedLabel,
-  inProgressLabel,
-  viewCertificateLabel,
-  viewProgressLabel,
-  viewDetailsLabel,
-}: {
-  title: string;
-  description: string;
-  language: "en" | "es";
-  provider: string;
-  date?: string;
-  status: "completed" | "inProgress";
-  certificateUrl?: string;
-  detailsUrl?: string;
-  image: string;
-  completedLabel: string;
-  inProgressLabel: string;
-  viewCertificateLabel: string;
-  viewProgressLabel: string;
-  viewDetailsLabel: string;
-}) {
-  const isCompleted =
-    status === "completed";
+function CertificationCard({ credential, featured }: { credential: Certification; featured: boolean }) {
+  const { language } = useLanguage();
+  const t = translations[language].certifications;
+  const { title, description } = t.items[credential.id];
+  const completed = credential.status === "completed";
+  const StatusIcon = completed ? BadgeCheck : Clock3;
+  const date = credential.date && new Intl.DateTimeFormat(language, {
+    month: "long", year: "numeric", timeZone: "UTC",
+  }).format(new Date(credential.date + "-01T00:00:00Z"));
 
   return (
-    <article
-      className="
-        grid
-        gap-6
-        rounded-2xl
-        border border-slate-200
-        bg-white
-        p-5
-        shadow-sm
-        transition duration-300
-
-        hover:-translate-y-1
-        hover:border-blue-300
-        hover:shadow-xl
-
-        sm:grid-cols-[180px_1fr]
-
-        dark:border-slate-700
-        dark:bg-[#020817]
-        dark:hover:border-blue-500/60
-      "
-    >
-      {/* Certificate visual */}
-      <div
-        className="
-          relative
-          min-h-[180px]
-          overflow-hidden
-          rounded-xl
-          bg-slate-100
-
-          dark:bg-slate-900
-        "
-      >
-        <Image
-          src={image}
-          alt={`${title} certificate`}
-          fill
-          sizes="180px"
-          className="object-cover"
-        />
+    <article className={`${styles.card} ${featured ? styles.featured : ""}`}>
+      <div className={styles.stage}>
+        <div className={styles.mount}>
+          <Image src={credential.image} alt="" fill sizes={featured ? "(min-width: 640px) 360px, 80vw" : "(min-width: 640px) 250px, 75vw"} className="object-contain" />
+        </div>
       </div>
-
-      {/* Main content */}
-      <div className="flex min-w-0 flex-col">
-        <div
-          className="
-            flex
-            flex-col
-            gap-3
-
-            sm:flex-row
-            sm:items-start
-            sm:justify-between
-          "
-        >
-          <div className="min-w-0">
-            <p
-              className="
-                text-sm
-                font-semibold
-                text-blue-600
-
-                dark:text-blue-400
-              "
-            >
-              {provider}
-            </p>
-
-            <h3
-              className="
-                mt-2
-                text-xl
-                font-bold
-                leading-7
-                text-slate-950
-
-                dark:text-white
-              "
-            >
-              {title}
-            </h3>
-          </div>
-
-          <StatusBadge
-            completed={isCompleted}
-            completedLabel={completedLabel}
-            inProgressLabel={
-              inProgressLabel
-            }
-          />
-        </div>
-
-        <p
-          className="
-            mt-3
-            leading-7
-            text-slate-600
-
-            dark:text-slate-300
-          "
-        >
-          {description}
-        </p>
-
-        <div
-          className="
-            mt-4
-            flex
-            items-center
-            gap-2
-            text-sm
-            text-slate-500
-
-            dark:text-slate-400
-          "
-        >
-          {isCompleted ? (
-            <CalendarDays size={16} />
-          ) : (
-            <Clock3 size={16} />
-          )}
-
-          <span>
-            {date
-              ? formatCertificationDate(
-                  date,
-                  language
-                )
-              : isCompleted
-                ? completedLabel
-                : inProgressLabel}
-          </span>
-        </div>
-
-        {/* Actions */}
-        <div
-          className="
-            mt-auto
-            flex
-            flex-wrap
-            items-center
-            gap-4
-            pt-6
-          "
-        >
-          {isCompleted &&
-          certificateUrl ? (
-            <a
-              href={certificateUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="
-                inline-flex
-                items-center
-                gap-2
-                rounded-lg
-                bg-blue-600
-                px-5 py-3
-                text-sm
-                font-semibold
-                text-white
-                transition
-
-                hover:bg-blue-700
-
-                dark:hover:bg-blue-500
-              "
-            >
-              {viewCertificateLabel}
-
-              <ExternalLink
-                size={15}
-                aria-hidden="true"
-              />
-            </a>
-          ) : (
-            <span
-              className="
-                inline-flex
-                items-center
-                gap-2
-                rounded-lg
-                bg-blue-600
-                px-5 py-3
-                text-sm
-                font-semibold
-                text-white
-              "
-            >
-              {viewProgressLabel}
-
-              <ExternalLink
-                size={15}
-                aria-hidden="true"
-              />
+      <div className={styles.body}>
+        <p className={styles.provider}>{credential.provider}</p>
+        <h3 className={styles.title}>{title}</h3>
+        <p className={styles.description}>{description}</p>
+        <div className={styles.footer}>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <StatusIcon size={17} aria-hidden="true" />
+              {completed ? t.completed : t.inProgress}
             </span>
+            {date && <time dateTime={credential.date}>{date}</time>}
+          </div>
+          {completed && credential.certificateUrl && (
+            <a href={credential.certificateUrl} target="_blank" rel="noopener noreferrer" className={styles.link} aria-label={`${t.viewCertificate} · ${title}`}>
+              {t.viewCertificate}<ExternalLink size={16} aria-hidden="true" />
+            </a>
           )}
         </div>
       </div>
     </article>
   );
-}
-
-function StatusBadge({
-  completed,
-  completedLabel,
-  inProgressLabel,
-}: {
-  completed: boolean;
-  completedLabel: string;
-  inProgressLabel: string;
-}) {
-  return (
-    <span
-      className={`
-        inline-flex
-        w-fit
-        shrink-0
-        items-center
-        gap-1.5
-        rounded-full
-        px-3 py-1.5
-        text-xs
-        font-semibold
-
-        ${
-          completed
-            ? `
-              bg-emerald-100
-              text-emerald-700
-
-              dark:bg-emerald-500/10
-              dark:text-emerald-300
-            `
-            : `
-              bg-amber-100
-              text-amber-700
-
-              dark:bg-amber-500/10
-              dark:text-amber-300
-            `
-        }
-      `}
-    >
-      {completed ? (
-        <CheckCircle2 size={14} />
-      ) : (
-        <Clock3 size={14} />
-      )}
-
-      {completed
-        ? completedLabel
-        : inProgressLabel}
-    </span>
-  );
-}
-
-function formatCertificationDate(
-  date: string,
-  language: "en" | "es"
-) {
-  const [year, month] = date.split("-");
-
-  const formattedDate = new Intl.DateTimeFormat(
-    language === "es" ? "es-ES" : "en-US",
-    {
-      month: "short",
-      year: "numeric",
-    }
-  ).format(
-    new Date(
-      Number(year),
-      Number(month) - 1,
-      1
-    )
-  );
-
-  return formattedDate;
 }
