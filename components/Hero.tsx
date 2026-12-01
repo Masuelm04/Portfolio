@@ -46,7 +46,6 @@ export default function Hero() {
         <div>
           <p
             className="
-              mb-4
               text-sm
               font-semibold
               uppercase
@@ -61,6 +60,7 @@ export default function Hero() {
 
           <h1
             className="
+              py-20 sm:py-16
               max-w-3xl
               text-4xl
               font-bold
@@ -80,12 +80,7 @@ export default function Hero() {
             </span>
           </h1>
 
-          {/* Reserve the original spacing as the localized copy wraps. */}
-          <p aria-hidden="true" className="invisible mt-6 max-w-2xl text-lg leading-8">
-            {t.description}
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <a href="#projects" className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800">{t.projectsButton} ({projects.length})</a>
             <a href="https://github.com/Masuelm04" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:underline"><FaGithub aria-hidden="true" />GitHub</a>
             <a href="https://www.linkedin.com/in/masuelmatos" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="p-2 hover:text-blue-600"><FaLinkedin size={20} /></a>
