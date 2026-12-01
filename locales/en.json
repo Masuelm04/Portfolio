@@ -8,7 +8,26 @@
     "contact": "Contact"
   },
   "hero": {
-    "eyebrow": "QA ENGINEER | QA AUTOMATION",
+    "workflow": {
+      "title": "My QA workflow",
+      "example": "Explore the project",
+      "design": {
+        "label": "Design",
+        "title": "Model the shopping journey",
+        "text": "In Automation Exercise, I model shopping journeys with Page Objects and combine UI and API tests."
+      },
+      "execute": {
+        "label": "Execution",
+        "title": "Run regression tests in CI",
+        "text": "In OrangeHRM, GitHub Actions runs ten Chromium tests against a fresh installation of the application in Docker."
+      },
+      "evidence": {
+        "label": "Evidence",
+        "title": "Inspect responses and coverage",
+        "text": "In FakeREST API, I use mocks to control responses and generate HTML and coverage reports with Pytest."
+      }
+    },
+    "eyebrow": "QA AUTOMATION ENGINEER",
     "titleStart": "Building reliable software through",
     "titleHighlight": "testing and automation.",
     "description": "QA Engineer specializing in QA Automation, building robust, reliable, and maintainable testing solutions.",

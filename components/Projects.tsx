@@ -47,6 +47,7 @@ export default function Projects() {
             return (
               <ProjectCard
                 key={project.id}
+                id={project.id}
                 image={project.image}
                 title={content.title}
                 description={content.description}
@@ -69,6 +70,7 @@ export default function Projects() {
 }
 
 function ProjectCard({
+  id,
   image,
   title,
   description,
@@ -82,6 +84,7 @@ function ProjectCard({
   githubLabel,
   highlightsTitle,
 }: {
+  id: string;
   image: string;
   title: string;
   description: string;
@@ -97,8 +100,9 @@ function ProjectCard({
 }) {
   return (
     <article
+      id={`project-${id}`}
       className={`
-        group
+        group scroll-mt-24 target:ring-2 target:ring-blue-500
         relative flex h-full flex-col
         rounded-2xl
         border

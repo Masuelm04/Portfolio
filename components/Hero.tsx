@@ -1,5 +1,7 @@
 "use client";
 
+import QAWorkflow from "./QAWorkflow";
+import { projects } from "@/data/projects";
 import Image from "next/image";
 import { Mail } from "lucide-react";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
@@ -15,8 +17,6 @@ export default function Hero() {
     <section
       id="home"
       className="
-        min-h-screen
-        min-h-[100svh]
         bg-gradient-to-br
         from-white
         via-slate-50
@@ -24,14 +24,14 @@ export default function Hero() {
 
         px-4
         pb-20
-        pt-32
+        pt-28
 
         text-slate-900
         transition-colors duration-300
 
         sm:px-6
         sm:pb-24
-        sm:pt-36
+        sm:pt-32
 
         lg:px-8
 
@@ -41,7 +41,7 @@ export default function Hero() {
         dark:text-slate-100
     "
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2 lg:gap-14">
         {/* Left Column */}
         <div>
           <p
@@ -80,226 +80,34 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p
-            className="
-              mt-6
-              max-w-2xl
-              text-lg
-              leading-8
-              text-slate-600
-
-              dark:text-slate-300
-            "
-          >
+          {/* Reserve the original spacing as the localized copy wraps. */}
+          <p aria-hidden="true" className="invisible mt-6 max-w-2xl text-lg leading-8">
             {t.description}
           </p>
 
-          {/* Main Actions */}
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a
-              href="#projects"
-              className="
-                rounded-lg
-                bg-blue-600
-                px-6 py-3
-                font-semibold
-                text-white
-                shadow-sm
-                transition
-
-                hover:bg-blue-700
-                hover:shadow-md
-
-                dark:hover:bg-blue-500
-              "
-            >
-              {t.projectsButton}
-            </a>
-          </div>
-
-          {/* Social Links */}
-          <div className="mt-8 flex flex-wrap items-center gap-5">
-            <a
-              href="https://www.linkedin.com/in/masuelmatos"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="
-                flex items-center gap-2
-                text-sm font-medium
-                text-slate-600
-                transition
-
-                hover:text-blue-600
-
-                dark:text-slate-300
-                dark:hover:text-blue-400
-              "
-            >
-              <FaLinkedin size={18} />
-              LinkedIn
-            </a>
-
-            <a
-              href="https://github.com/Masuelm04"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="
-                flex items-center gap-2
-                text-sm font-medium
-                text-slate-600
-                transition
-
-                hover:text-blue-600
-
-                dark:text-slate-300
-                dark:hover:text-blue-400
-              "
-            >
-              <FaGithub size={18} />
-              GitHub
-            </a>
-
-            <a
-              href="mailto:masuelm04@gmail.com"
-              aria-label="Email"
-              className="
-                flex items-center gap-2
-                text-sm font-medium
-                text-slate-600
-                transition
-
-                hover:text-blue-600
-
-                dark:text-slate-300
-                dark:hover:text-blue-400
-              "
-            >
-              <Mail size={18} />
-              Email
-            </a>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href="#projects" className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800">{t.projectsButton} ({projects.length})</a>
+            <a href="https://github.com/Masuelm04" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:underline"><FaGithub aria-hidden="true" />GitHub</a>
+            <a href="https://www.linkedin.com/in/masuelmatos" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="p-2 hover:text-blue-600"><FaLinkedin size={20} /></a>
+            <a href="mailto:masuelm04@gmail.com" aria-label={translations[language].navbar.contact} className="p-2 hover:text-blue-600"><Mail size={20} /></a>
           </div>
         </div>
 
-        {/* Right Column - Professional Photo */}
         <div className="flex justify-center lg:justify-end">
-          <div
-            className="
-              relative
-              flex
-              h-80
-              w-80
-              items-center
-              justify-center
-              rounded-full
-              border border-blue-200
-              bg-gradient-to-br
-              from-blue-50
-              to-slate-100
-              p-2
-              shadow-xl
-              shadow-blue-100/50
-              transition-colors duration-300
-
-              sm:h-96
-              sm:w-96
-
-              dark:border-blue-500/30
-              dark:from-blue-950/40
-              dark:to-slate-950
-              dark:shadow-blue-950/30
-            "
-          >
+          <div className="relative aspect-square w-80 max-w-full rounded-full border border-blue-200 bg-gradient-to-br from-blue-50 to-slate-100 shadow-xl shadow-blue-100/50 sm:w-96 dark:border-blue-500/30 dark:from-blue-950/40 dark:to-slate-950 dark:shadow-blue-950/30">
             <Image
               src="/images/profile.jpeg"
-              alt="Masuel Matos - QA Engineer"
+              alt="Masuel Matos"
               fill
-              priority
-              sizes="(max-width: 768px) 320px, 384px"
+              preload
+              sizes="(min-width: 640px) 384px, (max-width: 351px) calc(100vw - 32px), 320px"
               className="rounded-full object-cover p-2"
             />
           </div>
         </div>
       </div>
 
-      {/* Stats */}
-      <div
-        className="
-          mx-auto
-          mt-16
-          grid
-          max-w-7xl
-          gap-6
-          border-t border-slate-200
-          pt-8
-
-          sm:grid-cols-3
-
-          dark:border-slate-800
-        "
-      >
-        <Stat
-          value="3+"
-          label={t.projectsStat}
-        />
-
-        <Stat
-          value="Playwright · Python · Pytest"
-          label={t.technologiesStat}
-        />
-
-        <Stat
-          value={t.focusValue}
-          label={t.focusStat}
-        />
-      </div>
+      <QAWorkflow />
     </section>
-  );
-}
-
-function Stat({
-  value,
-  label,
-}: {
-  value: string;
-  label: string;
-}) {
-  return (
-    <div
-      className="
-        rounded-xl
-        p-4
-        transition
-
-        hover:bg-slate-100
-
-        dark:hover:bg-slate-900/60
-      "
-    >
-      <p
-        className="
-          text-xl
-          font-bold
-          text-slate-950
-
-          dark:text-white
-        "
-      >
-        {value}
-      </p>
-
-      <p
-        className="
-          mt-1
-          text-sm
-          text-slate-500
-
-          dark:text-slate-400
-        "
-      >
-        {label}
-      </p>
-    </div>
   );
 }
