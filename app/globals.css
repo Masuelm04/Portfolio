@@ -3,6 +3,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer components {
+  .qa-intro {
+    @apply bg-slate-50 text-slate-950 dark:bg-[#0b1220] dark:text-slate-50;
+    background-image: radial-gradient(ellipse at top right, rgb(59 130 246 / 12%), transparent 65%),
+      radial-gradient(circle, rgb(100 116 139 / 16%) 1px, transparent 1px);
+    background-size: auto, 22px 22px;
+  }
+
   .section-surface-a {
     @apply bg-white text-slate-900 transition-colors duration-300 dark:bg-[#020817] dark:text-slate-100;
   }
@@ -18,6 +25,13 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+header a[aria-current="location"] {
+  text-decoration: underline;
+  text-decoration-color: #3987ff;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
 }
 
 body {

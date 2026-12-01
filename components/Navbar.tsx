@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -14,6 +14,22 @@ export default function Navbar() {
   const t = translations[language].navbar;
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [currentSection, setCurrentSection] = useState("#home");
+
+  useEffect(() => {
+    const sections = [...document.querySelectorAll<HTMLElement>("main section[id]")];
+    function updateSection() {
+      const active = sections.findLast((section) => section.getBoundingClientRect().top <= 100);
+      setCurrentSection("#" + (active?.id ?? "home"));
+    }
+    updateSection();
+    window.addEventListener("scroll", updateSection, { passive: true });
+    window.addEventListener("resize", updateSection);
+    return () => {
+      window.removeEventListener("scroll", updateSection);
+      window.removeEventListener("resize", updateSection);
+    };
+  }, []);
 
   const menuButton = useRef<HTMLButtonElement>(null);
   const links = [
@@ -124,6 +140,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
+              aria-current={currentSection === link.href ? "location" : undefined}
               className="
                 text-sm
                 font-medium
@@ -210,6 +227,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
+                aria-current={currentSection === link.href ? "location" : undefined}
                 onClick={closeMenu}
                 className="
                   rounded-lg

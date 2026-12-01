@@ -11,6 +11,25 @@
     "contact": "Contact"
   },
   "hero": {
+    "workflow": {
+      "title": "My QA workflow",
+      "example": "Explore the project",
+      "design": {
+        "label": "Design",
+        "title": "Model the shopping journey",
+        "text": "In Automation Exercise, I model shopping journeys with Page Objects and combine UI and API tests."
+      },
+      "execute": {
+        "label": "Execution",
+        "title": "Run regression tests in CI",
+        "text": "In OrangeHRM, GitHub Actions runs ten Chromium tests against a fresh installation of the application in Docker."
+      },
+      "evidence": {
+        "label": "Evidence",
+        "title": "Inspect responses and coverage",
+        "text": "In FakeREST API, I use mocks to control responses and generate HTML and coverage reports with Pytest."
+      }
+    },
     "eyebrow": "QA ENGINEER | QA AUTOMATION",
     "titleStart": "I automate tests for",
     "titleHighlight": "web apps and APIs.",
@@ -23,65 +42,43 @@
     "focusValue": "Web · API · Functional"
     },
   "about": {
-    "eyebrow": "GET TO KNOW ME",
-    "title": "About Me",
-    "paragraph1": "I’m a QA Engineer with a degree in Computer Systems Engineering, focused on QA Automation and Quality Engineering. I design and develop robust, maintainable testing solutions using Playwright, Python, and Pytest, applying test automation, API Testing, and CI/CD practices to improve software reliability and efficiency.",
-    "paragraph2": "I complement my profile with knowledge of Artificial Intelligence and Generative AI, exploring their application in testing and automation to optimize processes, accelerate repetitive tasks, and enhance QA team productivity. I’m particularly interested in the convergence of automation, CI/CD, and AI as part of the evolution of quality engineering.",
-    "location": "Dominican Republic",
+    "title": "About me",
+    "lead": "When a test fails, I want the person opening it to know where to start.",
+    "paragraph1": "I’m Masuel Matos, a QA engineer from the Dominican Republic with a degree in Computer Systems Engineering. I like tracing a failure back to what someone was trying to do, reproducing it, and giving the team a lead they can check. In my OrangeHRM project, I keep Playwright traces so I can step through what happened during a test.",
+    "paragraph2": "I’m also exploring generative AI in test design. One question interests me in particular: can it suggest an edge case I overlooked? Then comes the part I enjoy most: deciding whether that scenario makes sense for someone using the application.",
     "role": "QA Engineer",
-    "education": "Computer Systems Engineer",
-    "availability": "Open to opportunities",
-    "languages": {
-      "title": "Languages",
-      "spanish": "Spanish",
-      "english": "English"
-    },
-    "strengths": {
-      "analytical": {
-        "title": "Analytical Mindset",
-        "description": "Detail-oriented and curious"
-      },
-      "problemSolver": {
-        "title": "Problem Solver",
-        "description": "Turning ideas into solutions"
-      },
-      "teamPlayer": {
-        "title": "Team Player",
-        "description": "Open to collaboration"
-      },
-      "learner": {
-        "title": "Continuous Learner",
-        "description": "Always improving my skills"
-      }
-    }
+    "location": "Dominican Republic",
+    "languages": "Spanish and English",
+    "contact": "Get in touch about QA opportunities"
   },
   "skills": {
-    "eyebrow": "TECH STACK",
     "title": "Skills & Technologies",
-    "description": "Tools and technologies I use to design, execute and automate tests across web, API and data layers.",
+    "description": "I design tests, automate web journeys, and check APIs and data. These are the techniques and tools I use at each stage.",
     "categories": {
       "automation": {
-        "title": "Automation",
+        "title": "Test automation",
         "items": [
-          "Playwright",
-          "Pytest",
           "Page Object Model",
           "Fixtures & Parametrization",
           "Cross-Browser Testing",
           "Network Inspection & Mocking",
           "Reporting & Test Evidence"
+        ],
+        "frameworks": [
+          "Playwright",
+          "Pytest"
         ]
       },
       "programming": {
         "title": "Programming",
         "items": [
           "Python",
-          "TypeScript (Currently Learning)",
+          "TypeScript",
           "C#"
         ]
       },
       "testing": {
-        "title": "Testing & QA",
+        "title": "Test design & execution",
         "items": [
           "Functional Testing",
           "Regression Testing",
@@ -113,7 +110,7 @@
         ]
       },
       "engineering": {
-        "title": "Engineering Tools",
+        "title": "Delivery & collaboration",
         "items": [
           "Jira",
           "Xray",
@@ -121,7 +118,8 @@
           "Git",
           "GitHub",
           "GitHub Actions",
-          "VS Code"
+          "VS Code",
+          "Docker"
         ]
       }
     }

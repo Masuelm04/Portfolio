@@ -11,6 +11,25 @@
     "contact": "Contacto"
   },
   "hero": {
+    "workflow": {
+      "title": "Mi proceso de QA",
+      "example": "Explorar el proyecto",
+      "design": {
+        "label": "Diseño",
+        "title": "Modelar los flujos de compra",
+        "text": "En Automation Exercise organizo los recorridos de compra con Page Objects y combino pruebas de interfaz y API."
+      },
+      "execute": {
+        "label": "Ejecución",
+        "title": "Ejecutar la regresión en CI",
+        "text": "En OrangeHRM, GitHub Actions ejecuta diez pruebas de Chromium contra una instalación nueva de la aplicación en Docker."
+      },
+      "evidence": {
+        "label": "Evidencias",
+        "title": "Revisar respuestas y cobertura",
+        "text": "En FakeREST API uso mocks para controlar las respuestas y genero reportes HTML y de cobertura con Pytest."
+      }
+    },
     "eyebrow": "QA ENGINEER | QA AUTOMATION",
     "titleStart": "Automatizo pruebas",
     "titleHighlight": "web y de API.",
@@ -23,65 +42,43 @@
     "focusValue": "Web · API · Funcional"
     },
   "about": {
-    "eyebrow": "CONÓCEME",
     "title": "Sobre mí",
-    "paragraph1": "Soy Ingeniero QA con formación en Ingeniería en Sistemas Computacionales, enfocado en QA Automation y Quality Engineering. Diseño y desarrollo soluciones de testing robustas y mantenibles con Playwright, Python y Pytest, aplicando automatización, API Testing y prácticas de CI/CD para mejorar la confiabilidad y eficiencia del software.",
-    "paragraph2": "Complemento mi perfil con conocimientos en Inteligencia Artificial e IA Generativa, explorando su aplicación en testing y automatización para optimizar procesos, acelerar tareas repetitivas y potenciar la productividad de los equipos de QA. Me interesa especialmente la convergencia entre automatización, CI/CD e IA como parte de la evolución de la ingeniería de calidad.",
+    "lead": "Cuando una prueba falla, quiero que quien la abra sepa por dónde empezar.",
+    "paragraph1": "Soy Masuel Matos, ingeniero en Sistemas Computacionales de República Dominicana. En QA me gusta seguir el recorrido de un fallo: entender qué intentaba hacer la persona, reproducir el problema y dejarle al equipo una pista que pueda comprobar. En mi proyecto de OrangeHRM guardo trazas de Playwright para poder revisar, paso a paso, qué ocurrió durante una prueba.",
+    "paragraph2": "También estoy explorando la IA generativa aplicada al diseño de pruebas. Me interesa una pregunta concreta: ¿puede sugerirme un caso límite que pasé por alto? Después viene la parte que más disfruto: decidir si ese escenario tiene sentido para alguien que usa la aplicación.",
+    "role": "Ingeniero de QA",
     "location": "República Dominicana",
-    "role": "Ingeniero QA",
-    "education": "Ingeniero en Sistemas Computacionales",
-    "availability": "Abierto a oportunidades",
-    "languages": {
-      "title": "Idiomas",
-      "spanish": "Español",
-      "english": "Inglés"
-    },
-    "strengths": {
-      "analytical": {
-        "title": "Mentalidad analítica",
-        "description": "Detallista y curioso"
-      },
-      "problemSolver": {
-        "title": "Resolución de problemas",
-        "description": "Transformo ideas en soluciones"
-      },
-      "teamPlayer": {
-        "title": "Trabajo en equipo",
-        "description": "Abierto a colaborar"
-      },
-      "learner": {
-        "title": "Aprendizaje continuo",
-        "description": "Siempre fortaleciendo mis habilidades"
-      }
-    }
+    "languages": "Español e inglés",
+    "contact": "Hablemos de oportunidades en QA"
   },
   "skills": {
-    "eyebrow": "STACK TÉCNICO",
     "title": "Habilidades y Tecnologías",
-    "description": "Herramientas y tecnologías que utilizo para diseñar, ejecutar y automatizar pruebas web, API y validaciones de datos.",
+    "description": "Diseño pruebas, automatizo recorridos web y compruebo APIs y datos. Estas son las técnicas y herramientas que uso en cada etapa.",
     "categories": {
       "automation": {
-        "title": "Automatización",
+        "title": "Automatización de pruebas",
         "items": [
-          "Playwright",
-          "Pytest",
           "Page Object Model",
           "Fixtures y Parametrización",
           "Pruebas Cross-Browser",
           "Inspección y Mocking de Red",
           "Informes y Evidencias de Pruebas"
+        ],
+        "frameworks": [
+          "Playwright",
+          "Pytest"
         ]
       },
       "programming": {
         "title": "Programación",
         "items": [
           "Python",
-          "TypeScript (En aprendizaje)",
+          "TypeScript",
           "C#"
         ]
       },
       "testing": {
-        "title": "Testing y QA",
+        "title": "Diseño y ejecución de pruebas",
         "items": [
           "Pruebas Funcionales",
           "Pruebas de Regresión",
@@ -113,7 +110,7 @@
         ]
       },
       "engineering": {
-        "title": "Herramientas de Ingeniería",
+        "title": "Entrega y colaboración",
         "items": [
           "Jira",
           "Xray",
@@ -121,7 +118,8 @@
           "Git",
           "GitHub",
           "GitHub Actions",
-          "VS Code"
+          "VS Code",
+          "Docker"
         ]
       }
     }
