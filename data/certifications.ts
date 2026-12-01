@@ -1,5 +1,6 @@
 export type CertificationId =
   | "fullStackDeveloper"
+  | "fullStackDeveloperAssociate"
   | "playwrightPower"
   | "promptEngineering"
   | "awsAiPractitioner"
@@ -27,6 +28,14 @@ const entries: Certification[] = [
     date: "2026-11",
     certificateUrl: "/certificates/aws-certified-ai-practitioner-1.png",
     image: "/images/certifications/aws-ai-practitioner_1.png",
+    status: "completed",
+  },
+  {
+    id: "fullStackDeveloperAssociate",
+    provider: "Certiplus",
+    date: "2026-11",
+    certificateUrl: "/certificates/fullStackDeveloper_Certificaction_Associate.jpeg",
+    image: "/images/certifications/fullStackDeveloperAssociate.jpeg",
     status: "completed",
   },
   {

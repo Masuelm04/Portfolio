@@ -220,9 +220,13 @@
     "continueLearning": "SEGUIR APRENDIENDO, SEGUIR CRECIENDO",
     "items": {
         "awsAiPractitioner": {
-          "title": "AWS Certified AI Practitioner",
-          "description": "Preparación enfocada en fundamentos de IA, machine learning, IA generativa y servicios de inteligencia artificial en AWS."
-          },
+        "title": "AWS Certified AI Practitioner",
+        "description": "Preparación enfocada en fundamentos de IA, machine learning, IA generativa y servicios de inteligencia artificial en AWS."
+        },
+        "fullStackDeveloperAssociate": {
+        "title": "Full Stack Developer Certification Associate",
+        "description": "Certificación de nivel asociado en desarrollo web full stack, otorgada por Certiplus."
+        },
         "fullStackDeveloper": {
           "title": "Desarrollador Full Stack",
           "description": "Certificación en desarrollo full stack, enfocada en tecnologías web modernas y mejores prácticas."

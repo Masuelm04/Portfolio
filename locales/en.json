@@ -223,6 +223,10 @@
         "title": "AWS Certified AI Practitioner",
         "description": "Preparation focused on foundational AI, machine learning, generative AI and AWS artificial intelligence services."
         },
+        "fullStackDeveloperAssociate": {
+        "title": "Full Stack Developer Certification Associate",
+        "description": "Associate-level certification in full stack web development, issued by Certiplus."
+        },
         "fullStackDeveloper": {
         "title": "Full Stack Developer",
         "description": "Certification in full stack development, focusing on modern web technologies and best practices."
